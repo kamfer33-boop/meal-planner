@@ -46,7 +46,7 @@ label{display:block;font-weight:600;font-size:15px}label input,label select{marg
 .idea{background:var(--fill);border-radius:14px;padding:16px;margin-top:12px}.idea p{margin:6px 0 12px}
 .lv{display:inline-block;font-weight:700;font-size:15px;border-radius:8px;padding:3px 12px;margin-bottom:8px;border:2px solid var(--link);color:var(--link)}.lv1{background:var(--blue);border-color:var(--blue);color:#fff}.lv2{background:var(--red);border-color:var(--red);color:#fff}
 details h3{margin:12px 0 6px}.side{display:block;margin:14px 0}.sideh{margin:30px 0 6px;padding-top:20px;border-top:1px solid var(--line)}.idea .pk{list-style:none;padding:0;margin:0 0 14px;font-size:16px}.pk li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px solid var(--line)}.pk small{color:var(--soft)}ul{padding-left:20px;margin:0 0 12px}.cook li{margin-bottom:12px;padding-left:4px}.cook li::marker{font-weight:700;color:var(--redink)}
-.grp{border-top:1px solid var(--line);padding:4px 0 10px}.grp>summary{font:400 20px 'Paytone One',sans-serif;min-height:48px;padding:14px 0}.idea summary{font-weight:700;font-size:17px;padding:14px 0 4px;min-height:44px}.por{margin:0 0 12px!important}#rec{background:var(--fill);border-radius:14px;padding:18px 16px;margin:20px 0 6px}#rec p{margin:6px 0 12px}.tick{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;width:100%;min-height:60px;margin:14px 0 4px;padding:10px 14px;border-radius:12px;background:var(--bg);border:2px solid var(--link);font:700 19px/1.2 Figtree,sans-serif;color:var(--link)}.tick:focus-visible{outline:3px solid var(--link);outline-offset:3px}.tick .dot{width:36px;height:36px;flex:none;border-color:var(--link)}.tick .dot svg{width:20px;stroke:none;fill:none;stroke-width:3}.tick[aria-pressed=true] .dot{background:var(--blue);border-color:var(--blue)}.tick[aria-pressed=true] .dot svg{stroke:#fff}.tmw{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}#rec .tmw p{margin:0}.tmw h3{margin:4px 0}
+.grp{border-top:1px solid var(--line);padding:4px 0 10px}.grp>summary{font:400 20px 'Paytone One',sans-serif;min-height:48px;padding:14px 0}.idea summary{font-weight:700;font-size:17px;padding:14px 0 4px;min-height:44px}.por{margin:0 0 12px!important}#rec,.lblock{background:var(--fill);border-radius:14px;padding:18px 16px;margin:20px 0 6px}#rec p,.lblock p{margin:6px 0 12px}.need{list-style:none;margin:8px 0;padding:0}.need li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line)}.tick{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;width:100%;min-height:60px;margin:14px 0 4px;padding:10px 14px;border-radius:12px;background:var(--bg);border:2px solid var(--link);font:700 19px/1.2 Figtree,sans-serif;color:var(--link)}.tick:focus-visible{outline:3px solid var(--link);outline-offset:3px}.tick .dot{width:36px;height:36px;flex:none;border-color:var(--link)}.tick .dot svg{width:20px;stroke:none;fill:none;stroke-width:3}.tick[aria-pressed=true] .dot{background:var(--blue);border-color:var(--blue)}.tick[aria-pressed=true] .dot svg{stroke:#fff}.tmw{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}#rec .tmw p{margin:0}.tmw h3{margin:4px 0}
 .item{padding:12px 0;border-top:1px solid var(--line)}.item .nm{font-weight:700}.lnk{font:600 15px Figtree,sans-serif;background:none;border:0;padding:8px 0;min-height:40px;color:var(--link);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}.lnk[data-a=swap]{display:block}.lnk:focus-visible{outline:3px solid var(--link)}.q{color:var(--soft)}.item .q{color:var(--soft)}
 .own[hidden],.own-h[hidden]{display:none}.own .cup{align-items:center}
 .cup{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
@@ -305,10 +305,10 @@ async function findPrices(){const key=today(),items=buying(T()).filter(i=>i.src!
 
 // ---------- Drawing ----------
 const cookFor=()=>ui.cook||people()+1;
-function plateSvg(){const list=wheelList(),t=tonight(),n=list.length,out=[],A=360/n,pt=(r,a)=>{const x=(a-90)*Math.PI/180;return[(170+r*Math.cos(x)).toFixed(1),(170+r*Math.sin(x)).toFixed(1)]};
-  list.forEach((k,i)=>{const a=i*A-A/2+.8,b=(i+1)*A-A/2-.8,on=i===0&&t!=='left',big=A>180?1:0,m=pt(114,i*A);
+function plateSvg(){const lo=!planned(T())&&!T().leftDone&&!T().type&&!!waiting(),list=wheelList(),t=tonight(),n=list.length,out=[],A=360/n,pt=(r,a)=>{const x=(a-90)*Math.PI/180;return[(170+r*Math.cos(x)).toFixed(1),(170+r*Math.sin(x)).toFixed(1)]};
+  list.forEach((k,i)=>{const a=i*A-A/2+.8,b=(i+1)*A-A/2-.8,on=i===0&&t!=='left'&&!lo,big=A>180?1:0,m=pt(114,i*A);
     out.push(`<g role="button" tabindex="0" data-a="type" data-v="${k}" aria-label="${on?'Tonight: ':'Switch tonight to '}${TYPES[k]}"><path d="M${pt(150,a)}A150 150 0 ${big} 1 ${pt(150,b)}L${pt(76,b)}A76 76 0 ${big} 0 ${pt(76,a)}Z" fill="${on?'#d93a22':i%2?'#e3e8f8':'#f1f4fc'}"/><text x="${m[0]}" y="${+m[1]+5}" text-anchor="middle" font-size="14.5" fill="${on?'#fff':'#1b2a6b'}">${TYPES[k]}</text></g>`)});
-  const big=t==='left'?'Leftovers':TYPES[t];
+  const big=lo||t==='left'?'Leftovers':TYPES[t];
   return`<svg id="plate" viewBox="0 0 340 340" aria-label="The meal rotation, drawn as a plate"><ellipse cx="174" cy="178" rx="162" ry="160" fill="#0f2676"/><circle cx="170" cy="170" r="166" fill="#fff"/><circle cx="170" cy="170" r="161" fill="none" stroke="#10297f" stroke-width="7"/><g>${out.join('')}</g><circle cx="170" cy="170" r="71" fill="#fff"/><circle cx="170" cy="170" r="71" fill="none" stroke="#c9d1ee" stroke-width="2"/><path d="M118 146A58 58 0 0 1 150 116" fill="none" stroke="#e3e8f8" stroke-width="6" stroke-linecap="round"/><text x="170" y="158" text-anchor="middle" font-size="15" fill="#5a6180">Tonight</text><text x="170" y="186" text-anchor="middle" style="font-family:'Paytone One',sans-serif;font-weight:400" font-size="${big.length>8?21:25}" fill="#131a3a">${big}</text></svg>`}
 // The week as a wheel: ten evenings from Monday, each with its dish
 function wrapName(t,w=12){const out=[''];t.split(/\s+/).forEach(x=>{const i=out.length-1;if(!out[i])out[i]=x;else if((out[i]+' '+x).length<=w)out[i]+=' '+x;else out.push(x)});return out}
@@ -321,7 +321,7 @@ function weekWheel(){const mon=weekMon(),ev=evenings(shop()?null:weekNights().fi
     return`<g role="button" tabindex="0" data-a="wheel" data-v="${x.date}" aria-pressed="${me}" aria-label="${esc(wk(x.date)+' '+nice(x.date)+': '+(x.past?'nothing noted':x.open?'open':(x.left?'leftovers, ':'')+x.title+(x.done?', eaten':'')))}"><path d="M${pt(161,a)}A161 161 0 0 1 ${pt(161,b)}L${pt(46,b)}A46 46 0 0 0 ${pt(46,a)}Z" fill="${me?'#d93a22':x.left&&!x.done?'#ffe3b0':/^Freezer/.test(x.title||'')&&!x.done?'#bfe9f2':i%2?'#e3e8f8':'#f1f4fc'}"/><text x="${m[0]}" y="${y0.toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="${c}">${day}</text>${name.map((w,j)=>`<text x="${m[0]}" y="${(y0+13+j*12).toFixed(1)}" text-anchor="middle" font-size="11.3" font-weight="500" fill="${c}">${esc(w)}</text>`).join('')}</g>`}).join('');
   const d=asDate(on.date),late=ev.filter(x=>x.type&&x.date>shift(mon,9)).length,k=on.date===t?'Tonight':wk(on.date);
   return`<svg id="wplate" viewBox="0 0 340 340" aria-label="Your week, drawn as a plate"><circle cx="170" cy="170" r="169" fill="#1d3fae"/><circle cx="170" cy="170" r="164" fill="#fff"/><g>${g}</g><circle cx="170" cy="170" r="42" fill="#fff"/><text x="170" y="168" text-anchor="middle" style="font-family:'Paytone One',sans-serif" font-size="20" fill="#131a3a">${d.toLocaleDateString('en-ZA',{weekday:'short'})}</text><text x="170" y="186" text-anchor="middle" font-size="13" fill="#5a6180">${nice(on.date)}</text></svg>
-<div id="wday"><p>${esc(k)}, ${nice(on.date)}</p>${on.past?'<h3>Nothing noted</h3>':on.open?`<h3>Open</h3><p>${shop()?'Spare. If there are leftovers, your meals move on into this evening.':'Nothing planned yet.'}</p>`:`<h3>${on.left?'Leftovers: ':''}${esc((on.title||TYPES[on.type]||'').replace(on.left?/^leftover /i:/^$/,''))}</h3>${on.done?'<p>Eaten.</p>':on.left?`<p>${on.into?`Turn it into a ${on.into}. `:on.plates?plural(on.plates,'plate')+(on.guess?' to spare. ':' left. '):''}Every meal after it moves on a day.</p>`:`${on.side?`<p>with ${esc(on.side)}</p>`:''}${on.carry?'<p>Moved on from last week.</p>':''}${on.pick?.frozen?`<p>${esc(on.pick.why)}</p>`:''}${on.off?'<p>Not cooking this one.</p>':''}${on.rec?'':`<div class="acts"><button class="btn main" data-a="wheelOpen" data-v="${on.id}">See or change it</button></div>`}`}`}</div>${late?`<p class="meta">${plural(late,'supper')} will not fit on this wheel any more. ${late===1?'It comes':'They come'} first in the next week.</p>`:''}`}
+<div id="wday"><p>${esc(k)}, ${nice(on.date)}</p>${on.past?'<h3>Nothing noted</h3>':on.open?`<h3>Open</h3><p>${shop()?'Spare. If there are leftovers, your meals move on into this evening.':'Nothing planned yet.'}</p>`:`<h3>${on.left?'Leftovers: ':''}${esc((on.title||TYPES[on.type]||'').replace(on.left?/^leftover /i:/^$/,''))}</h3>${on.done?'<p>Eaten.</p>':on.left?`<p>${on.into?`Turn it into a ${on.into}. `:on.plates?plural(on.plates,'plate')+(on.guess?' to spare. ':' left. '):''}Every meal after it moves on a day.</p>${leftPlan(on)}`:`${on.side?`<p>with ${esc(on.side)}</p>`:''}${on.carry?'<p>Moved on from last week.</p>':''}${on.pick?.frozen?`<p>${esc(on.pick.why)}</p>`:''}${on.off?'<p>Not cooking this one.</p>':''}${on.rec?'':nightPlan(on)}${on.rec?'':`<div class="acts"><button class="btn main" data-a="wheelOpen" data-v="${on.id}">See or change it</button></div>`}`}`}</div>${late?`<p class="meta">${plural(late,'supper')} will not fit on this wheel any more. ${late===1?'It comes':'They come'} first in the next week.</p>`:''}`}
 function headHtml(){const s=set(),b=budget();let h='';
   if(s.budget)h+=`<div class="row"><p id="bleft">${bLeft(b)}</p><p style="text-align:right">until ${nice(b.end)}</p></div><div class="bar${b.left<0?' over':''}" id="bbar"><i style="width:${Math.max(0,Math.min(100,b.left/s.budget*100))}%"></i></div>`;
   else h+=`<p>${esc(wk(today()))}, ${nice(today())}</p>`;
@@ -343,7 +343,7 @@ const oops=()=>err?`<p class="bad" role="alert">${esc(err)}</p>`:'';
 const stepList=l=>`<ol class="cook">${l.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`;
 const siteOf=u=>/whatsfordinner/.test(u)?"What's for Dinner":/budgetbytes/.test(u)?'Budget Bytes':/foodnetwork/.test(u)?'Food Network':'Cape Malay Cooking';
 const recipeHtml=(m,ings,por)=>`${por||''}<h3>What goes in</h3><ul>${ings.map(i=>`<li>${i.q?`<b>${esc(i.q)}</b> `:''}${esc(i.n)}${i.was?` (instead of ${esc(i.was.toLowerCase())})`:!i.have&&i.swap?` <span class="q">or ${esc(i.swap.toLowerCase())}</span>`:''}</li>`).join('')}</ul>${m.basics?`<p>From the cupboard: ${esc(m.basics)}.</p>`:''}<h3>How to make it</h3>${stepList(m.steps)}${m.tip?`<p><b>For more flavour:</b> ${esc(m.tip)}</p>`:''}${web(m.url)?`<p><a href="${esc(m.url)}" target="_blank" rel="noopener">Open the original recipe</a></p>`:web(m.from)?`<p>Idea from ${siteOf(m.from)}, changed to suit you. <a href="${esc(m.from)}" target="_blank" rel="noopener">See the original page</a></p>`:''}`;
-function ideaHtml(m,i,where,pickAs='pick',chosen=false){return`<div class="idea">${m.own?`<span class="lv">Your ${typeof m.own==='string'?m.own:'book'}</span>`:m.easy?'<span class="lv">Easy</span>':m.level?`<span class="lv lv${LEVELS.indexOf(m.level)}">${m.level}</span>`:''}<h3>${esc(m.title)}</h3><p>${esc(m.why)}${m.mins?' About '+plural(m.mins,'minute')+'.':''}${m.cost?` <b>Roughly ${R(m.cost)} a plate.</b>`:''}</p>${portion({...m,each:0},m.portions)}${pickAs==='plan'?itemList(m):''}${chosen?'<p><b>This is in your week.</b></p>':`<button class="btn" data-a="${pickAs}" data-v="${where},${i}">${{pick:'Cook this',cookNow:'Cook this tonight',addSide:'Add to tonight',plan:'Use this one',leftSide:'Add this'}[pickAs]}</button>`}${m.steps?.length?`<details><summary>Read the full recipe</summary>${recipeHtml(m,m.ings)}</details>`:''}</div>`}
+function ideaHtml(m,i,where,pickAs='pick',chosen=false){return`<div class="idea">${m.own?`<span class="lv">Your ${typeof m.own==='string'?m.own:'book'}</span>`:m.easy?'<span class="lv">Easy</span>':m.level?`<span class="lv lv${LEVELS.indexOf(m.level)}">${m.level}</span>`:''}<h3>${esc(m.title)}</h3><p>${esc(m.why)}${m.mins?' About '+plural(m.mins,'minute')+'.':''}${m.cost?` <b>Roughly ${R(m.cost)} a plate.</b>`:''}</p>${portion({...m,each:0},m.portions)}${pickAs==='plan'?itemList(m):''}${chosen?'<p><b>This is in your week.</b></p>':`<button class="btn" data-a="${pickAs}" data-v="${where},${i}">${{pick:'Cook this',cookNow:'Cook this tonight',addSide:'Add to tonight',plan:'Use this one',leftSide:'Add this',tmSide:'Choose this',nSide:'Choose this'}[pickAs]}</button>`}${m.steps?.length?`<details><summary>Read the full recipe</summary>${recipeHtml(m,m.ings)}</details>`:''}</div>`}
 function trick(){const n=Math.floor(asDate(today())/864e5),t=TRICKS[n%TRICKS.length];return`<div class="note"><b>${t[0]}.</b> ${t[1]}${t[2]?` <a href="${t[2]}" target="_blank" rel="noopener">${t[3]}</a>`:''}</div>`}
 const getRecipe=d=>busy==='recipe'?wait('Claude is writing your recipe.'):sample?`<button class="btn main" data-a="recipe">Write the recipe for me</button>${oops()}`:'';
 function nextHtml(yp,y){const name=ui.draft['d-lname']??(yp?y.title:''),n=nextDish(name,yp&&name===y.title?firstPot(y):shift(today(),-1),today());return n?`<div class="note"><b>Turn it into a ${n===NEXT[0]?'stew':'curry'}?</b> ${esc(n[1])}<div class="acts"><button class="btn main" data-a="nextDish" data-v="${NEXT.indexOf(n)}">Yes, make it a ${n===NEXT[0]?'stew':'curry'}</button></div></div>`:''}
@@ -364,7 +364,8 @@ const thawFor=(t,k)=>freezer().find(x=>x.type===t&&shift(x.date,7)<=k&&x.title!=
 const thawNote=x=>x?.pick?.frozen?'<p><b>Move it from the freezer to the fridge tonight.</b></p>':'';
 // Fresh meat for a supper that moved on may not last: the app does not know the date on the pack
 const RAW=/chicken|mince|sausage|boerewors|hake|fish|pork|beef|lamb|steak|bacon|frikkadel/i;
-function movedNote(){const s=shop(),d=T();if(!s?.bought||planned(d)&&!d.done)return'';const ev=evenings(),i=ev.findIndex(x=>x.left);if(i<0||ev[i].guess||i>1)return'';const x=ev.slice(i).find(x=>x.type&&!x.pick?.frozen),m=x&&mealOf(x.type,x.pick,s.n),raw=m?.ings.find(i=>RAW.test(i.n)&&!/stock|tin|soup/i.test(i.n));
+const atHome=(s,x)=>x.home||s.bought||s.items.filter(i=>i.meals?.includes(x.title)).every(i=>i.have);
+function movedNote(){const s=shop(),d=T();if(!s||planned(d)&&!d.done)return'';const ev=evenings(),i=ev.findIndex(x=>x.left);if(i<0||ev[i].guess||i>1)return'';const x=ev.slice(i).find(x=>x.type&&!x.pick?.frozen&&atHome(s,x)),m=x&&mealOf(x.type,x.pick,s.n),raw=m?.ings.find(i=>RAW.test(i.n)&&!/stock|tin|soup/i.test(i.n));
   return raw?`<div class="note"><b>${esc(x.title)} moves to ${wk(x.date)}.</b> Check the date on the ${esc(raw.n.toLowerCase())}. If it won't last until then, freeze it now. The same goes for the meat for the evenings after that.</div>`:''}
 // Shown once supper is ticked and more is left than the next evening needs
 function freezeNote(d){if(d.fz)return'';const l=leftOf(d),n=l-keepBack(),f=freezeOf(d.title),out=d.frozen?`<p><b>${plural(d.frozen,'plate')} in the freezer.</b></p>`:'';if(n<1)return out;
@@ -441,19 +442,37 @@ const lefts=()=>{const d=T(),y=leftDay();return!d.leftDone&&!(planned(y)&&y.done
 // The top of the main page: tonight's supper with a tick, and tomorrow's supper under it
 const TICK='<svg viewBox="0 0 16 16"><path d="M3 8.5l3.5 3.5L13 5"/></svg>';
 const tickBtn=on=>`<button class="tick" data-a="ate" aria-pressed="${!!on}"><span class="dot">${TICK}</span>${on?'Eaten':'Tick when eaten'}</button>`;
+// Plan the leftovers the evening before: a full portion, something small with it, or the next dish. Kept with the day they come from
+function sideCards(name,y,n,act,v){const l=miniSides(name,y),at=(ui.sideAt||0)%Math.max(1,l.length);
+  return`<h3 style="margin-top:16px">Something to go with it</h3>${l.slice(at,at+4).map(t=>{const m=sideOf(t,n);return ideaHtml({...m,cost:ideaCost(m)},0,'',act).replace('data-v=",0"',`data-v="${v},${esc(t)}"`)}).join('')}<div class="acts">${l.length>4?'<button class="btn" data-a="tmMore">Show me others</button>':''}<button class="btn txt" data-a="tmBack">Back</button></div>`}
+const need=m=>`<h3 style="margin-top:14px;font-size:17px">Ingredients</h3><ul class="need">${m.ings.map(i=>`<li><b>${esc(i.n)}</b><span>${esc(i.q)}</span></li>`).join('')}</ul>`;
+const lowSide=t=>t[0].toLowerCase()+t.slice(1).replace(' with ',' in ');
+const nextText=c=>c?.side?'with '+lowSide(c.side):c?.dish!=null?'turned into a '+(c.dish?'curry':'stew'):'';
+const nextMeal=(c,n)=>c?.side?sideOf(c.side,n):c?.dish!=null&&NEXT[c.dish]?fromList(NEXT[c.dish],n):null;
+const recipeBox=(m,l='Read the recipe')=>`<details><summary>${l}</summary>${recipeHtml(m,m.ings,portion(m,m.portions))}</details>`;
+function leftPlan(x){if(!x.src||x.guess)return'';const y=day(x.src),n=Math.max(x.plates||1,people()),c=x.next,m=nextDish(y.title,firstPot(y),x.date),mk=m&&(m===NEXT[0]?'stew':'curry'),k=`data-v="${x.src}"`;
+  if(ui.tm===x.src)return sideCards(y.title,y,n,'tmSide',x.src);
+  if(c){const f=nextMeal(c,n),w=nextText(c);return`<h3 style="margin-top:10px">${w?esc(w[0].toUpperCase()+w.slice(1)):'A full portion, nothing to add'}</h3>${f?need(f)+recipeBox(f):''}<div class="acts"><button class="btn" data-a="tmClear" ${k}>Change this</button></div>`}
+  return`<div class="acts"><button class="btn main" data-a="tmPick" ${k}>Add a side dish</button><button class="btn" data-a="tmFull" ${k}>Full portion, nothing to add</button>${m?`<button class="btn" data-a="tmDish" data-v="${x.src},${NEXT.indexOf(m)}">Turn it into a ${mk}</button>`:''}</div>`}
+// A supper of the week, with its recipe and side dish
+function nightPlan(x){const s=shop();if(!s||!x.type||x.id==null)return'';const m=mealOf(x.type,x.pick,s.n);if(!m)return'';
+  if(ui.tm==='n'+x.id)return sideCards(bare(x.title),null,s.n,'nSide',x.id);const sd=x.side&&sideOf(x.side,s.n);
+  return recipeBox(m)+(sd?`<p style="margin-top:10px"><b>Side dish: ${esc(x.side)}</b></p>${need(sd)}${recipeBox(sd,'Read the side dish')}`:'')+`<div class="acts"><button class="btn" data-a="nPick" data-v="${x.id}">${sd?'Change the side dish':'Add a side dish'}</button>${sd?`<button class="btn txt" data-a="nSide" data-v="${x.id},">No side dish</button>`:''}</div>`}
 function tomorrowHtml(){const d=T(),x=eveningOf(shift(today(),1));if(!x||x.open||x.off)return'';
-  return`<div class="tmw"><p>Tomorrow evening</p><h3>${x.left?'Leftovers: '+esc(x.title.replace(/^leftover /i,'')):esc(x.title||TYPES[x.type])}</h3><p>${x.left?(x.into?`Turn it into a ${x.into}`:plural(x.plates,'plate')+(x.guess?' to spare':' left')):TYPES[x.pick?.kind||x.type]||''}</p>${thawNote(x)}</div>`}
+  // Leftovers get a block of their own under tonight's meal, so tomorrow can be planned tonight
+  if(x.left)return`</div><div class="lblock"><p style="margin:0">For tomorrow evening</p><h2>Leftovers</h2><p>${esc(bare(x.title))}, ${plural(x.plates,'plate')}${x.guess?' to spare. Tick tonight\'s meal first, then add a side dish here.':' left.'}</p>${leftPlan(x)}`;
+  return`<div class="tmw"><p>Tomorrow evening</p><h3>${x.left?'Leftovers: '+esc(x.title.replace(/^leftover /i,'')):esc(x.title||TYPES[x.type])}</h3><p>${x.left?(x.into?`Turn it into a ${x.into}`:plural(x.plates,'plate')+(x.guess?' to spare':' left')):TYPES[x.pick?.kind||x.type]||''}</p>${thawNote(x)}${x.left?leftPlan(x):nightPlan(x)}</div>`}
 function todayHtml(){const s=set();let h='';
   if((!s.budget||!s.people)&&!s.skip)h+=`<section class="pad"><h2>First, your budget</h2><p style="margin-top:8px">You only do this once.</p>${budgetForm()}<div class="acts"><button class="btn main" data-a="setok">Save and start</button><button class="btn txt" data-a="skip">Skip for now</button></div></section>`;
   if(h)return h;
-  const d=T();if(planned(d))h+=`<div id="rec"><p style="margin:0">Tonight</p><h2>${esc(d.title)}</h2>${d.done?'':portionOf(d)}${tickBtn(d.done)}${d.done?`<p style="margin-top:14px">How many plates are left over?</p>${stepper('ate',leftOf(d),'Plates left over')}${freezeNote(d)}`:`<div class="acts"><button class="btn main" data-a="recipeGo">${recipeOf(d).steps?.length?'Read the recipe':'Get the recipe'}</button> <button class="btn" data-a="reset">Reset and choose again</button></div>`}${tomorrowHtml()}</div>`;
-  else if(!d.leftDone&&waiting()&&d.type!=='left'){const y=waiting(),bad=daysOld(y)>3;h+=`<div id="rec"><p style="margin:0">${bad?'Check the fridge':'Tonight: leftovers'}</p><h2>${esc(y.title)}</h2><p style="margin:8px 0 0">${bad?'These are too old to eat now.':`${plural(y.left,'plate')} left.${due().length?' The rest of your week moves on a day.':''}`}</p><button class="btn main" style="margin-top:12px" data-a="open" data-v="left">${bad?'See what to do':'Use them tonight'}</button>${tomorrowHtml()}</div>`}
+  const d=T();if(planned(d))h+=`<div id="rec"><p style="margin:0">Tonight</p><h2>${d.type==='left'&&/^leftover /i.test(d.title)?'Leftovers: '+esc(bare(d.title)):esc(d.title)}${d.side?' with '+esc(lowSide(d.side)):''}</h2>${d.done?'':portionOf(d)}${tickBtn(d.done)}${d.done?`<p style="margin-top:14px">How many plates are left over?</p>${stepper('ate',leftOf(d),'Plates left over')}${freezeNote(d)}`:`<div class="acts"><button class="btn main" data-a="recipeGo">${recipeOf(d).steps?.length?'Read the recipe':'Get the recipe'}</button> <button class="btn" data-a="reset">Reset and choose again</button></div>`}${tomorrowHtml()}</div>`;
+  else if(!d.leftDone&&waiting()&&d.type!=='left'){const y=waiting(),bad=daysOld(y)>3;h+=`<div id="rec"><p style="margin:0">${bad?'Check the fridge':'Tonight'}</p><h2>${bad?'':'Leftovers: '}${esc(bare(y.title))}${!bad&&nextText(y.next)?' '+esc(nextText(y.next)):''}</h2><p style="margin:8px 0 0">${bad?'These are too old to eat now.':`${plural(y.left,'plate')} left.${due().length?' The rest of your week moves on a day.':''}`}</p>${!bad&&y.next?`${tickBtn(false)}${nextMeal(y.next,Math.max(y.left,people()))?need(nextMeal(y.next,Math.max(y.left,people())))+recipeBox(nextMeal(y.next,Math.max(y.left,people()))):''}<div class="acts"><button class="btn" data-a="open" data-v="left">Change this</button></div>`:`<button class="btn main" style="margin-top:12px" data-a="open" data-v="left">${bad?'See what to do':'Use them tonight'}</button>`}${tomorrowHtml()}</div>`}
   else if(due().some(x=>x.type===tonight())&&!planned(d))h+=`<div id="rec"><p style="margin:0">Tonight</p><h2>${esc(due().find(x=>x.type===tonight()).title)}</h2>${tickBtn(false)}<div class="acts"><button class="btn main" data-a="weekRead">Read the recipe</button>${lefts()?'<button class="btn" data-a="open" data-v="left">First, any leftovers?</button>':''}</div>${tomorrowHtml()}</div>`;
   else if(d.type||d.leftDone||d.ideas)h+=`<div class="acts"><button class="btn" data-a="reset">Reset and choose again</button></div>`;
   if(!d.cooked&&!d.done)h+=`<div class="acts" style="margin:14px 0">${ownBtn('tonight')}</div>`;
   h+=movedNote();
   const u=toRate();if(u)h+=`<div class="note"><b>How was ${esc(u.title)}?</b><div>${starRow(u.title)}</div><button class="btn txt" data-a="noRate" data-v="${u.date}">Skip</button></div>`;
-  const st=steps(),first=st.find(x=>!x[3])?.[0],open=ui.open??first;
+  const st=steps(),first=st.find(x=>!x[3])?.[0],open=ui.open??(!planned(d)&&!d.leftDone&&waiting()?.next?'none':first);
   h+=stepsHtml(st,first,open);
   return h}
 // The kinds cut across the nights, so a curry can be found without knowing its night
@@ -499,8 +518,8 @@ function weekNights(){const d=T(),had=planned(d),skip=docs.week?.skip||{},carry=
 // Which supper falls on which evening, from today on. Leftovers take an evening and move the rest along
 function evenings(list){const s=shop(),d=T(),had=planned(d),mon=weekMon(),l=list||remaining().map(x=>({...x,id:s.nights.indexOf(x)})),out=[],end=shift(mon,9);let day=today();
   const add=x=>{out.push({...x,date:day});day=shift(day,1)},take=()=>{let i=l.findIndex(x=>x.carry||day>=mon);if(i>-1&&day===today()&&d.type){const j=l.findIndex(x=>x.type===d.type);i=j}add(i>-1?l.splice(i,1)[0]:{open:true})};
-  const pend=waitList().filter(y=>daysOld(y)<4),old=y=>add({left:true,title:y.title,plates:y.left});let spare=null;
-  if(had){const n=leftOf(d);day=shift(day,1);if(n){if(d.type!=='left')spare={left:true,title:d.title,plates:n,guess:!d.done};else{const m=nextDish(d.title,firstPot(d),day);if(m)spare={left:true,title:d.title,into:m===NEXT[0]?'stew':'curry'}}}}
+  const pend=waitList().filter(y=>daysOld(y)<4),old=y=>add({left:true,title:y.title,plates:y.left,src:y.date,next:y.next});let spare=null;
+  if(had){const n=leftOf(d);day=shift(day,1);if(n){if(d.type!=='left')spare={left:true,title:d.title,plates:n,guess:!d.done,src:d.date,next:d.next};else{const m=nextDish(d.title,firstPot(d),day);if(m)spare={left:true,title:d.title,plates:n,into:m===NEXT[0]?'stew':'curry',guess:!d.done,src:d.date,next:d.next}}}}
   else if(d.type==='left')add({left:true,title:d.carried?.name||'Leftovers',plates:d.carried?.plates});
   else if(!d.leftDone&&pend.length)old(pend.shift());
   else{const at=s&&l.length;take();const x=out[0],n=at&&x.type&&!x.pick?.frozen?s.n-people():0;if(n>0)spare={left:true,title:x.title,plates:n,guess:true}}
@@ -512,7 +531,7 @@ const eveningOf=k=>evenings(shop()?null:weekNights().filter(x=>x.type)).find(x=>
 function addUp(nights){const m={},n=weekN(),old={};(docs.week?.old||[]).forEach(i=>old[i.key]=i);
   const base=new Set;
   // Meals that spilled over were bought last week
-  nights.filter(x=>!x.home).flatMap(x=>{const m=x.side&&sideOf(x.side,n);return m?[x,{meal:m,title:x.side,src:SIDES.find(a=>a[0]===x.side)}]:[x]}).forEach(x=>{const a=x.src||(x.type&&typeof x.pick==='number'?MEALS[x.type][x.pick]:x.pick?.kind?MEALS[x.pick.kind][byTitle(x.pick.kind,x.pick.title)]:x.pick?.easy?easyOf(x.pick):null);
+  nights.flatMap(x=>{const m=x.side&&(!x.home||x.sideNew)&&sideOf(x.side,n);if(x.home&&!m)return[];return m?[...(x.home?[]:[x]),{meal:m,title:x.side,src:SIDES.find(a=>a[0]===x.side)}]:[x]}).forEach(x=>{const a=x.src||(x.type&&typeof x.pick==='number'?MEALS[x.type][x.pick]:x.pick?.kind?MEALS[x.pick.kind][byTitle(x.pick.kind,x.pick.title)]:x.pick?.easy?easyOf(x.pick):null);
     (x.meal.basics||'').split(/,| and /).map(b=>b.trim()).filter(Boolean).forEach(b=>base.add(b));
     const raw=a?a[3].split(';').map(y=>{const[i,q]=y.split('|'),v=amount(q);return{n:i,a:v&&{v:v.v*n/4,u:v.u},q:scale(q,n)}}):x.meal.ings.map(i=>({n:i.n,a:amount(i.q),q:i.q,p:i.p,share:i.share,swap:i.swap}));
     raw.forEach(i=>{const k=canon(i.n),e=m[k]=m[k]||{key:k,n:PACK[k]?k[0].toUpperCase()+k.slice(1):i.n,sum:{},text:[],f:0,p:0,meals:[],swap:swapFor(k,i.swap)};
@@ -554,9 +573,11 @@ function ownFilter(){const words=v=>v.toLowerCase().split(/[,;]|\band\b|\bno\b/)
   document.querySelectorAll('.own-h').forEach(h=>{let e=h.nextElementSibling,any=false;while(e?.classList.contains('own')){any=any||!e.hidden;e=e.nextElementSibling}h.hidden=!any});
   $('own-n').textContent=c?plural(c,'meal'):'No meals fit. Take a word away.'}
 // Puts another meal on one night of a week that is already on the list. Only food that is new still has to be bought
-function swapNight(id,ref){const old=docs.week.shop,rough=old.bought&&!old.paid?weekTotal():0;
+function swapNight(id,ref){relist(s=>{const x=s.nights[id];x.pick=ref;x.title=ref.title;x.side='';delete x.home})}
+// Changes a week that is already on the list, and works out what still has to be bought
+function relist(change){const old=docs.week.shop,rough=old.bought&&!old.paid?weekTotal():0;
   if(rough){const k='day-'+old.start,d=docs[k]||{date:old.start,ings:[]};put(k,{...d,slips:[...slips(d),{shop:'Weekly shopping, rough',amount:rough}]})}
-  setShop(s=>{const x=s.nights[id];x.pick=ref;x.title=ref.title;x.side='';delete x.home;const a=addUp(s.nights.map(x=>({...x,meal:mealOf(x.type,x.pick,s.n)}))),was=Object.fromEntries(old.items.map(i=>[i.key,i]));
+  setShop(s=>{change(s);const a=addUp(s.nights.map(x=>({...x,meal:mealOf(x.type,x.pick,s.n)}))),was=Object.fromEntries(old.items.map(i=>[i.key,i]));
     s.items=a.items.map(i=>{const w=was[i.key];if(!w)return{...i,have:false};const home=w.have||old.bought;
       return home&&i.packs>w.packs?{...i,have:false,packs:i.packs-w.packs}:{...i,price:w.price,src:w.src,have:home,...(w.got&&!home?{got:true}:{}),...(w.use?{use:w.use}:{})}});
     s.basics=a.basics;if(s.items.some(i=>!i.have)){s.bought=s.paid=false}})}
@@ -597,7 +618,7 @@ function go(id){ui.open=null;draw();const s=$('s-'+id);if(s)s.scrollIntoView({bl
 // A meal from the weekly plan: its food is on the weekly list, so tonight goes straight to the recipe
 function cookWeek(){const x=due().find(x=>x.type===tonight()),s=shop();if(!x)return;choose(mealOf(x.type,x.pick,s.n));if(x.side)setSide(x.side);
   edit(d=>{d.ings=d.ings.map(i=>{const w=s.items.find(w=>w.key===canon(i.n));return w?.use?{...ing(w.use,i.q),have:true,was:i.n,side:i.side}:{...i,have:true}});d.cupOk=d.priceOk=d.slipOk=d.fromWeek=true;if(x.pick?.frozen)d.fz=x.pick.frozen});go('cook')}
-function choose(m){edit(d=>{Object.assign(d,{type:d.type||tonight(),title:m.title,steps:m.steps||[],url:m.url||'',basics:m.basics||'',tip:m.tip||'',looks:m.looks||'',each:m.grams&&m.portions?m.grams/m.portions:0,web:!!m.web,cooked:false,slipOk:false,fromWeek:false,portions:m.portions||cookFor(),grams:m.grams||0,ings:m.ings.map(i=>({...ing(i.n,i.q,i.p,i.share),swap:swapFor(i.n,i.swap)})),cupOk:false,priceOk:false,done:false,leftDone:true});delete d.left;delete d.side;delete d.fz;delete d.frozen});err='';ui.draft={};go('cup')}
+function choose(m){edit(d=>{Object.assign(d,{type:d.type||tonight(),title:m.title,steps:m.steps||[],url:m.url||'',basics:m.basics||'',tip:m.tip||'',looks:m.looks||'',each:m.grams&&m.portions?m.grams/m.portions:0,web:!!m.web,cooked:false,slipOk:false,fromWeek:false,portions:m.portions||cookFor(),grams:m.grams||0,ings:m.ings.map(i=>({...ing(i.n,i.q,i.p,i.share),swap:swapFor(i.n,i.swap)})),cupOk:false,priceOk:false,done:false,leftDone:true});delete d.left;delete d.side;delete d.fz;delete d.frozen;delete d.next});err='';ui.draft={};go('cup')}
 
 const leftName=()=>(ui.sideFor||$('d-lname')?.value.trim()||'Leftovers').slice(0,90);
 // Moves what is left of last night to tonight
@@ -612,7 +633,7 @@ function eatLeft(side){const y=leftDay(),old=T(),name=leftName(),n=ui.left;if(!c
   toast(side?`${side} goes with it.`:'Leftovers are on for tonight.',()=>{put('day-'+old.date,old);if(planned(y))put('day-'+y.date,y);ui.left=n;draw()})}
 
 const acts={
- view(v){ui.choose=null;ui.view=v;ui.open=null;err='';draw();scrollTo(0,0)},
+ view(v){ui.choose=ui.tm=null;ui.view=v;ui.open=null;err='';draw();scrollTo(0,0)},
  open(v){const on=$('s-'+v)?.querySelector('button').getAttribute('aria-expanded')==='true';ui.open=on?'none':v;draw()},
  type(v){const d=T();if(planned(d))return toast('Tap "Change the meal" first, then swap.');const first=queue()[0];edit(d=>{d.type=v;delete d.carried;delete d.ideas});ui.open=null;draw();if(v!==first)toast(`Swapped to ${TYPES[v]}. ${TYPES[first]} moves to the next new meal.`)},
  stretch(){if(carryOver())go('meal')},
@@ -641,7 +662,7 @@ const acts={
   toast(starsOf(t)?`${plural(n,'star')}. ${starText(t)}`:'Rating taken off.',()=>{put('ratings',old);draw()})},
  noRate(k){put('day-'+k,{...day(k),noRate:true});draw()},
  reset(){const old=T();put('day-'+old.date,{date:old.date,ings:[],...(slips(old).length?{slips:old.slips}:{})});ui={...ui,open:null,draft:{},cook:null,left:null,slip:null};err='';ctl?.abort();draw();scrollTo(0,0);toast('Tonight is reset. Pick a new meal.',()=>{put('day-'+old.date,old);ui.left=null;draw()})},
- clear(){const old=T();edit(d=>{['title','steps','url','portions','grams','cupOk','priceOk','slipOk','cooked','basics','tip','looks','each','web','done','left','side','fz','frozen'].forEach(k=>delete d[k]);d.ings=[]});go('meal');toast('Meal taken off tonight.',()=>{put('day-'+old.date,old);draw()})},
+ clear(){const old=T();edit(d=>{['title','steps','url','portions','grams','cupOk','priceOk','slipOk','cooked','basics','tip','looks','each','web','done','left','side','fz','frozen','next'].forEach(k=>delete d[k]);d.ings=[]});go('meal');toast('Meal taken off tonight.',()=>{put('day-'+old.date,old);draw()})},
  swap(x){edit(d=>{const i=d.ings[x],w=i.swap??swapFor(i.n),{swap,was,...old}=i;d.ings[x]={...ing(w,i.q),have:true,use:i.use||1,was:i.n,old,swap:w,side:i.side}});draw()},
  unswap(x){edit(d=>{const i=d.ings[x];d.ings[x]={...i.old,swap:i.swap}});draw()},
  have(v){const[x,h]=v.split(',');edit(d=>{d.ings[x].have=h==='1'});draw()},
@@ -649,7 +670,7 @@ const acts={
  next(v){edit(d=>{d[v]=true});go({cupOk:'price',priceOk:'slip',slipOk:'cook',cooked:'plates'}[v])},
  weekRead(){const old=T();cookWeek();acts.recipeGo();toast('This is tonight\'s supper.',()=>{put('day-'+old.date,old);draw()})},
  ate(){const old=T();if(old.done){edit(d=>{d.done=false;delete d.left});draw();return}
-  if(!planned(old))cookWeek();if(!planned(T()))return;edit(d=>{d.left=d.left??predict(d);d.done=d.cooked=d.cupOk=d.priceOk=true});ui.open=null;draw();$('rec').scrollIntoView({block:'nearest'});toast('Eaten. Well done.',()=>{put('day-'+old.date,old);draw()})},
+  if(!planned(old)){if(!old.leftDone&&waiting()?.next&&daysOld(waiting())<4)acts.useNext();else cookWeek()}if(!planned(T()))return;edit(d=>{d.left=d.left??predict(d);d.done=d.cooked=d.cupOk=d.priceOk=true});ui.open=null;draw();$('rec').scrollIntoView({block:'nearest'});toast('Eaten. Well done.',()=>{put('day-'+old.date,old);draw()})},
  finish(){edit(d=>{d.left=d.left??predict(d);d.done=true});draw();toast('Saved. Well done.')},
  line(x){const l=ui.slip.lines[x];l.on=!l.on;ui.slip.amount=Math.max(0,Math.round((ui.slip.amount+(l.on?l.price:-l.price))*100)/100);draw()},
  slipno(){ui.slip=null;draw()},
@@ -685,7 +706,15 @@ const acts={
  thaw(id){const x=freezer().find(x=>x.id===id),old=T();if(!x)return;if(planned(old))return toast('Tonight already has a meal. Change it under Tonight first.');edit(d=>{d.type=x.type||tonight();d.leftDone=true;delete d.carried;delete d.ideas});choose(frozenMeal(x));edit(d=>{d.fz=x.id;d.cupOk=d.priceOk=d.slipOk=true});ui.view='today';ui.open=null;draw();scrollTo(0,0);toast('The freezer meal is on for tonight.',()=>{put('day-'+old.date,old);draw()})},
  unfreeze(id){const f=docs.freezer;put('freezer',{items:f.items.filter(x=>x.id!==id)});draw();toast('Taken off the list.',()=>{put('freezer',f);draw()})},
  useFrozen(t){const k={...docs.week.picks};delete k[t];setWeek({picks:k});ui.night=null;draw()},
- wheel(k){ui.wheel=k;draw()},
+ tmPick(k){ui.tm=k;ui.sideAt=0;draw()},tmBack(){ui.tm=null;draw()},tmMore(){ui.sideAt=(ui.sideAt||0)+4;draw()},
+ tmSet(k,next){const y=day(k);if(!y)return;const o={...y};if(next)o.next=next;else delete o.next;put('day-'+k,o);ui.tm=null;draw()},
+ tmFull(k){acts.tmSet(k,{full:true})},tmClear(k){acts.tmSet(k)},tmDish(v){const[k,i]=v.split(',');acts.tmSet(k,{dish:+i})},
+ tmSide(v){const i=v.indexOf(',');acts.tmSet(v.slice(0,i),{side:v.slice(i+1)});toast(v.slice(i+1)+' goes with the leftovers.')},
+ useNext(){const y=waiting(),c=y?.next;if(!c)return;ui.leftSrc=y.date;ui.left=y.left;ui.sideFor=y.title;c.side&&sideOf(c.side,people())?eatLeft(c.side):c.dish!=null&&NEXT[c.dish]?acts.nextDish(c.dish):eatLeft()},
+ nPick(i){ui.tm='n'+i;ui.sideAt=0;draw()},
+ nSide(v){const i=v.indexOf(','),id=+v.slice(0,i),t=v.slice(i+1),old=docs.week,k='day-'+old.shop.start,was=docs[k];relist(s=>{s.nights[id].side=t;s.nights[id].sideNew=!!t});ui.tm=null;draw();const n=toBuy().length;
+  toast(t?`${t} is added.${n?` ${plural(n,'thing')} to buy, on your list under Week.`:''}`:'Side dish taken off.',()=>{put('week',old);if(was)put(k,was);draw()})},
+ wheel(k){ui.tm=null;ui.wheel=k;draw()},
  wheelOpen(i){ui.night=+i;ui.open='wmeals';draw();document.querySelector(`.wk [data-a=night][data-v="${+i}"]`)?.scrollIntoView({block:'center'})},
  weekCode(){const l=fromCode($('d-code').value);if(!l)return toast('That code does not work. It has 7 numbers.');
   const oldWeek=docs.week,k='day-'+today(),oldDay=docs[k],n=weekN(),w=l.map(x=>({...x,meal:mealOf(x.type,x.pick,n)}));
@@ -700,7 +729,7 @@ const acts={
   // A list that was bought but never got a slip stays in the budget as a rough amount
   if(s.bought&&!s.paid&&weekTotal()){const d=keep||{date:s.start,ings:[]};put('day-'+s.start,{...d,slips:[...slips(d),{shop:'Weekly shopping, rough',amount:weekTotal()}]})}
   // Suppers that were not cooked yet come first in the new week, and their food is already at home
-  const carry=remaining().map(x=>({type:x.type,pick:x.pick,title:x.title,side:x.side||'',...(x.home||s.bought?{home:true}:{})})).slice(0,7);
+  const carry=remaining().map(x=>({type:x.type,pick:x.pick,title:x.title,side:x.side||'',...(atHome(s,x)?{home:true}:{})})).slice(0,7);
   put('week',{n:old.n||null,...(carry.length?{carry}:{})});ui.night=ui.wheel=null;go('wmeals');scrollTo(0,0);toast(carry.length?`New week. ${plural(carry.length,'supper')} from last week ${carry.length===1?'comes':'come'} first.`:'New week. Choose your meals.',()=>{put('week',old);if(s.bought&&!s.paid)put('day-'+s.start,keep||{date:s.start,ings:[]});draw()})},
  wHave(v){const[x,h]=v.split(',');setShop(s=>{s.items[x].have=h==='1';if(h==='0')delete s.items[x].use});draw()},
  wSwap(x){setShop(s=>{const i=s.items[x];i.use=i.swap;i.have=true});draw()},wUnswap(x){setShop(s=>{delete s.items[x].use;s.items[x].have=false});draw()},

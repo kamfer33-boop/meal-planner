@@ -1,6 +1,6 @@
 // Newest version when online, saved version when not.
 // Other apps on the same github.io address share this cache storage, so only touch our own caches.
-const PREFIX='meal-planner-',CACHE=PREFIX+'v6';
+const PREFIX='meal-planner-',CACHE=PREFIX+'v7';
 const FILES=['./','./index.html','./recipes.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
 const keep=(req,res)=>{if(res.ok||res.type==='opaque'){const c=res.clone();caches.open(CACHE).then(x=>x.put(req,c))}return res};
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
